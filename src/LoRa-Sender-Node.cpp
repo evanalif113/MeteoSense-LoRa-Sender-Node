@@ -244,11 +244,11 @@ void setup() {
   bool bmp_ok = bmp.begin(0x76);
   if (bmp_ok) {
     bmp.setSampling(
-      Adafruit_BMP280::MODE_NORMAL,     /* Operating Mode. */
+      Adafruit_BMP280::MODE_FORCED,     /* Operating Mode. */
       Adafruit_BMP280::SAMPLING_X2,     /* Temp. oversampling */
-      Adafruit_BMP280::SAMPLING_X16,    /* Pressure oversampling */
-      Adafruit_BMP280::FILTER_X16,      /* Filtering. */
-      Adafruit_BMP280::STANDBY_MS_500   /* Standby time. */
+      Adafruit_BMP280::SAMPLING_X4,    /* Pressure oversampling */
+      Adafruit_BMP280::FILTER_OFF,      /* Filtering. */
+      Adafruit_BMP280::STANDBY_MS_4000   /* Standby time. */
     );
     DEBUG_PRINTLN(F("[Sensor] BMP280 initialized OK"));
   } else {
@@ -329,6 +329,7 @@ void setup() {
 //================ BMP280 READ ================
 #ifdef USE_BMP280
   if (bmp_ok) {
+    bmp.takeForcedMeasurement();
     press = bmp.readPressure() / 100.0F;
   }
 #endif
